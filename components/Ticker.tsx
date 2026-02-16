@@ -51,17 +51,17 @@ const Marquee: React.FC<MarqueeProps> = ({ direction = "left", phrases, speed = 
 
 const Ticker: React.FC = () => {
   const phrases1 = [
-    "Performance Driven Growth",
-    "Scalable Paid Media Architectures",
-    "Conversion Rate Optimization",
-    "Data-Backed Marketing Strategy"
+    "React Js & Next Js Expert",
+    "Full Stack Web Development",
+    "TypeScript & Modern JavaScript",
+    "Scalable SaaS Applications"
   ];
 
   const phrases2 = [
-    "ROI Focused Solutions",
-    "Full-Funnel Acquisition",
-    "Advanced Attribution Frameworks",
-    "High-Intent Lead Generation"
+    "Real-Time WebSocket Systems",
+    "Node.js & Firebase Backend",
+    "Pixel-Perfect UI Engineering",
+    "API Design & Integration"
   ];
 
   return (

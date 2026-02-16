@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
         </div>
         
         <div className="mt-12 opacity-10 text-[10px] uppercase tracking-[0.5em]">
-          © {new Date().getFullYear()} Faysal Mahmood. All Rights Reserved.
+          © {new Date().getFullYear()} Faraz Mahmood. All Rights Reserved.
         </div>
       </div>
     </footer>

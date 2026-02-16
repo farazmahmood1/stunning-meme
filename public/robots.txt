@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faysalmahmood.com/sitemap.xml
+Sitemap: https://farazmahmood.dev/sitemap.xml

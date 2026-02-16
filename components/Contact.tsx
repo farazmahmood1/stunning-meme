@@ -43,16 +43,16 @@ const Contact: React.FC = () => {
               viewport={{ once: true }}
               className="text-4xl sm:text-5xl md:text-7xl font-syne font-bold leading-[0.95] tracking-tighter mb-10 md:mb-12"
             >
-              Let's scale <br />
-              <span className="italic text-white/20">your brand.</span>
+              Let's build <br />
+              <span className="italic text-white/20">something great.</span>
             </motion.h3>
 
             <div className="space-y-6 md:space-y-8 mt-12 md:mt-20">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-widest opacity-30 mb-2">Email Me</p>
                 <Magnetic>
-                  <a href="mailto:faysal.mahmood29@gmail.com" className="text-lg md:text-2xl font-medium hover:text-[#d9ff3f] transition-colors break-words">
-                    faysal.mahmood29@gmail.com
+                  <a href="mailto:faraz.m4765@gmail.com" className="text-lg md:text-2xl font-medium hover:text-[#d9ff3f] transition-colors break-words">
+                    faraz.m4765@gmail.com
                   </a>
                 </Magnetic>
               </div>
@@ -62,10 +62,10 @@ const Contact: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-6 pt-6">
                 <Magnetic>
-                  <a href="https://www.linkedin.com/in/faysalmahmood1/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">LINKEDIN</a>
+                  <a href="https://www.linkedin.com/in/faraz-mahmood1/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">LINKEDIN</a>
                 </Magnetic>
                 <Magnetic>
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Visit Upwork profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">UPWORK</a>
+                  <a href="https://www.upwork.com/freelancers/~0137ad590c1151c545" target="_blank" rel="noopener noreferrer" aria-label="Visit Upwork profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">UPWORK</a>
                 </Magnetic>
               </div>
             </div>

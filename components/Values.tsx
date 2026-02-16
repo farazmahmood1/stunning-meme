@@ -29,7 +29,7 @@ const Values: React.FC = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-inter font-medium leading-[1.2] text-black tracking-tight"
           >
-            Driving measurable growth and engagement through data-backed strategy and optimization.
+            Turning complex ideas into clean, scalable web applications that users love.
           </motion.h2>
           
           <motion.p 
@@ -39,33 +39,33 @@ const Values: React.FC = () => {
             viewport={{ once: true }}
             className="text-lg text-black/50 leading-relaxed font-light"
           >
-            Every campaign I architect starts with understanding business goals and translating them into high-converting, high-performance ad structures. From setup to scale, I focus on meaningful results—boosting ROAS, LTV, and overall business impact.
+            Every application I build starts with understanding the user's needs and translating them into performant, maintainable code. From architecture to deployment, I focus on delivering real value — clean UI, fast load times, and seamless functionality.
           </motion.p>
         </div>
 
         <div className="border-t border-black/10 pt-16 grid grid-cols-1 md:grid-cols-2 gap-20">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 block mb-6">YEARS OF EXPERIENCE</span>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
               viewport={{ once: true }}
               className="text-8xl md:text-9xl font-syne font-bold tracking-tighter"
             >
-              5+
+              2+
             </motion.div>
           </div>
           <div className="md:border-l md:border-black/10 md:pl-20">
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 block mb-6">ACCOUNTS SCALED</span>
-            <motion.div 
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 block mb-6">PROJECTS DELIVERED</span>
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.2 }}
               viewport={{ once: true }}
               className="text-8xl md:text-9xl font-syne font-bold tracking-tighter"
             >
-              60+
+              15+
             </motion.div>
           </div>
         </div>

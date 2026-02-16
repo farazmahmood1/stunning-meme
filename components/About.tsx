@@ -18,7 +18,7 @@ const About: React.FC = () => {
           className="mb-16 mt-16"
         >
           <h2 className="text-3xl md:text-5xl font-inter font-normal leading-[1.3] text-white tracking-tight">
-            I'm Faysal – a <span className="text-neutral-400">Performance Marketing Specialist</span> crafting high-ROI, scalable, and conversion-driven digital experiences that merge data with creative strategy.
+            I'm Faraz – a <span className="text-neutral-400">Full Stack Software Engineer</span> building scalable, user-centric web applications that merge clean code with exceptional user experiences.
           </h2>
         </motion.div>
 
@@ -30,7 +30,7 @@ const About: React.FC = () => {
           className="mb-12"
         >
           <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed max-w-4xl mx-auto">
-            I specialize in scaling DTC, B2B, and SaaS brands across US and UK markets using advanced architectures in Google Ads, Meta Ads, and end-to-end conversion tracking via GA4.
+            I specialize in React Js, Next Js, TypeScript, and Node.js — delivering production-ready SaaS platforms, real-time applications, and AI-powered solutions with 2+ years of full stack experience.
           </p>
         </motion.div>
 

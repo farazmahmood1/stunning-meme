@@ -89,8 +89,8 @@ const Navbar: React.FC = () => {
                 transition={{ delay: 0.8 }}
                 className="mt-20 flex gap-8"
               >
-                <a href="#" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">LinkedIn</a>
-                <a href="#" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">Upwork</a>
+                <a href="https://www.linkedin.com/in/faraz-mahmood1/" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">LinkedIn</a>
+                <a href="https://www.upwork.com/freelancers/~0137ad590c1151c545" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">Upwork</a>
               </motion.div>
             </div>
           </motion.div>
