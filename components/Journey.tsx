@@ -5,26 +5,34 @@ import { EXPERIENCES } from '../constants';
 
 const JourneyItem: React.FC<{ exp: typeof EXPERIENCES[0]; index: number }> = ({ exp, index }) => {
   const isEven = index % 2 === 0;
+  const itemRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: itemRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   return (
-    <div className="relative flex flex-col md:flex-row justify-center items-center py-16 md:py-40 first:pt-0">
+    <div ref={itemRef} className="relative flex flex-col md:flex-row justify-center items-center py-16 md:py-40 first:pt-0">
       {/* Central Axis Dot */}
       <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-30">
-        <motion.div 
+        <motion.div
           initial={{ scale: 0, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
           viewport={{ once: true, margin: "-100px" }}
           className="w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#d9ff3f] border-4 border-[#111111] ring-1 ring-[#d9ff3f]/50 shadow-[0_0_15px_rgba(217,255,63,0.3)]"
         />
       </div>
 
-      {/* Content Container */}
+      {/* Content Container with Parallax */}
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
         viewport={{ once: true, margin: "-50px" }}
+        style={{ y }}
         className={`w-full max-w-5xl flex flex-col ${isEven ? 'md:items-end md:text-right' : 'md:items-start md:text-left'} text-left pl-14 md:px-6`}
       >
         <div className="relative inline-block">
@@ -45,7 +53,13 @@ const JourneyItem: React.FC<{ exp: typeof EXPERIENCES[0]; index: number }> = ({ 
             {exp.description[0]}
           </p>
           <div className="flex items-center gap-4 opacity-30 justify-start md:justify-start">
-            <span className="h-px w-6 md:w-8 bg-white" />
+            <motion.span
+              initial={{ width: 0 }}
+              whileInView={{ width: "2rem" }}
+              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+              viewport={{ once: true }}
+              className="h-px bg-white block"
+            />
             <span className="text-[10px] font-bold uppercase tracking-widest text-white whitespace-nowrap">
               {exp.period}
             </span>
@@ -58,7 +72,7 @@ const JourneyItem: React.FC<{ exp: typeof EXPERIENCES[0]; index: number }> = ({ 
 
 const Journey: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
@@ -72,7 +86,7 @@ const Journey: React.FC = () => {
 
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative bg-[#111111] pt-32 md:pt-60 pb-40 md:pb-80 overflow-hidden"
     >
@@ -92,7 +106,7 @@ const Journey: React.FC = () => {
 
       {/* Main Continuous Vertical Axis - Adjusted for Mobile */}
       <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-white/10 z-20">
-        <motion.div 
+        <motion.div
           style={{ height: useTransform(scrollYProgress, [0, 0.7], ["0%", "100%"]) }}
           className="absolute top-0 left-0 w-full bg-[#d9ff3f] origin-top shadow-[0_0_15px_rgba(217,255,63,0.5)]"
         />
@@ -101,16 +115,18 @@ const Journey: React.FC = () => {
       <div className="max-w-[1440px] mx-auto relative z-40">
         <div className="text-center mb-32 md:mb-60 px-6">
           <motion.span
-             initial={{ opacity: 0 }}
-             whileInView={{ opacity: 1 }}
-             className="text-[10px] font-bold uppercase tracking-[0.8em] text-[#d9ff3f] block mb-8 md:mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+            viewport={{ once: true }}
+            className="text-[10px] font-bold uppercase tracking-[0.8em] text-[#d9ff3f] block mb-8 md:mb-12"
           >
             7+ YEARS OF BUILDING
           </motion.span>
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2 }}
+            transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
             viewport={{ once: true }}
             className="text-2xl sm:text-3xl md:text-5xl font-syne font-medium text-white max-w-3xl mx-auto leading-[1.2] tracking-tight"
           >

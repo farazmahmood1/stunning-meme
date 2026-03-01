@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,16 +16,39 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import Lenis from 'lenis';
 
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const { scrollYProgress } = useScroll();
-  
+
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001
   });
+
+  // Lenis smooth scrolling
+  useEffect(() => {
+    if (isLoading) return;
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, [isLoading]);
 
   // Lock scroll when loading
   useEffect(() => {
@@ -46,7 +69,7 @@ const App: React.FC = () => {
 
       <main className={`relative bg-[#e5e5e5] text-[#000000] selection:bg-black selection:text-white ${isLoading ? 'h-screen overflow-hidden' : ''}`}>
         <CustomCursor />
-        
+
         {/* Scroll Progress Bar */}
         <motion.div
           className="fixed top-0 left-0 right-0 h-1 bg-black origin-left z-[101]"
@@ -54,8 +77,8 @@ const App: React.FC = () => {
         />
 
         <Navbar />
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={!isLoading ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.5 }}

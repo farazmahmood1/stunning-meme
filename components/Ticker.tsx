@@ -2,7 +2,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// Fixed: Defined TickerText as a React.FC to properly handle React props like 'key'
 const TickerText: React.FC<{ text: string }> = ({ text }) => (
   <div className="flex items-center gap-8 px-4">
     <span className="text-2xl md:text-4xl font-syne font-bold uppercase tracking-tighter whitespace-nowrap text-white">
@@ -16,7 +15,6 @@ const TickerText: React.FC<{ text: string }> = ({ text }) => (
   </div>
 );
 
-// Fixed: Defined Marquee as a React.FC for consistent typing and proper handling of component props
 interface MarqueeProps {
   direction?: "left" | "right";
   phrases: string[];

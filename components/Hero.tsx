@@ -31,8 +31,8 @@ const Hero: React.FC = () => {
       {/* Iridescent Blob Container */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-full max-w-[800px] pointer-events-none opacity-40 sm:opacity-100">
         <div className="relative aspect-square blob-float">
-          <img 
-            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200" 
+          <img
+            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200"
             alt=""
             className="w-full h-full object-cover rounded-full mix-blend-multiply opacity-30 grayscale blur-sm"
           />
@@ -75,7 +75,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 1 }}
