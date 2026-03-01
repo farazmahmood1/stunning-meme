@@ -63,8 +63,8 @@ const Contact: React.FC = () => {
               viewport={{ once: true }}
               className="text-4xl sm:text-5xl md:text-7xl font-syne font-bold leading-[0.95] tracking-tighter mb-10 md:mb-12"
             >
-              Let's build <br />
-              <span className="italic text-white/20">something great.</span>
+              Drop a message, <br />
+              <span className="italic text-white/20">I won't ignore you.</span>
             </motion.h3>
 
             <motion.div

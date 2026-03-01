@@ -12,6 +12,7 @@ import Skills from './components/Skills';
 import Reviews from './components/Reviews';
 import Contact from './components/Contact';
 import Ticker from './components/Ticker';
+import SpotifyTopTracks from './components/SpotifyTopTracks';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
@@ -93,6 +94,7 @@ const App: React.FC = () => {
           <ExperienceSection />
           <Skills />
           <Reviews />
+          <SpotifyTopTracks />
           <Ticker />
           <Contact />
           <Footer />
