@@ -65,7 +65,7 @@ const Ticker: React.FC = () => {
   ];
 
   return (
-    <section className="relative h-[60vh] bg-[#e5e5e5] flex items-center justify-center overflow-hidden">
+    <section className="relative h-[80vh] bg-[#e5e5e5] flex items-center justify-center overflow-hidden">
       {/* Tape 1: Tilting Down Right */}
       <div className="absolute w-[150%] -rotate-6 z-10">
         <div className="bg-[#111111] py-2 shadow-2xl border-y border-white/5">

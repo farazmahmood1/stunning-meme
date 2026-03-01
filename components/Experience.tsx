@@ -108,7 +108,7 @@ const ExperienceSection: React.FC = () => {
               viewport={{ once: true }}
               className="text-base md:text-lg font-medium max-w-[280px] md:ml-auto leading-tight"
             >
-              Scaling performance for international brands across high-intent markets.
+              50+ projects delivered for startups, enterprises, and B2B clients worldwide.
             </motion.p>
           </div>
         </div>

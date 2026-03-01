@@ -18,7 +18,7 @@ const About: React.FC = () => {
           className="mb-16 mt-16"
         >
           <h2 className="text-3xl md:text-5xl font-inter font-normal leading-[1.3] text-white tracking-tight">
-            I'm Faraz – a <span className="text-neutral-400">Full Stack Software Engineer</span> building scalable, user-centric web applications that merge clean code with exceptional user experiences.
+            I'm Faraz, a <span className="text-neutral-400">Product Manager & AI Developer</span> who builds AI-powered digital products that drive revenue, scale fast, and solve real business problems.
           </h2>
         </motion.div>
 
@@ -30,7 +30,7 @@ const About: React.FC = () => {
           className="mb-12"
         >
           <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed max-w-4xl mx-auto">
-            I specialize in React Js, Next Js, TypeScript, and Node.js — delivering production-ready SaaS platforms, real-time applications, and AI-powered solutions with 2+ years of full stack experience.
+            With 7+ years of experience and 50+ production-grade projects across healthcare, fintech, e-commerce, and enterprise SaaS, I deliver end-to-end product strategy, AI development, and full-stack engineering using React.js, Next.js, Python, Node.js, and LangChain.
           </p>
         </motion.div>
 

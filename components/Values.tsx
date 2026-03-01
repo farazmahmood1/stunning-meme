@@ -39,7 +39,7 @@ const Values: React.FC = () => {
             viewport={{ once: true }}
             className="text-lg text-black/50 leading-relaxed font-light"
           >
-            Every application I build starts with understanding the user's needs and translating them into performant, maintainable code. From architecture to deployment, I focus on delivering real value — clean UI, fast load times, and seamless functionality.
+            Every application I build starts with understanding the user's needs and translating them into performant, maintainable code. From architecture to deployment, I focus on delivering real value: clean UI, fast load times, and seamless functionality.
           </motion.p>
         </div>
 
@@ -53,7 +53,7 @@ const Values: React.FC = () => {
               viewport={{ once: true }}
               className="text-8xl md:text-9xl font-syne font-bold tracking-tighter"
             >
-              2+
+              7+
             </motion.div>
           </div>
           <div className="md:border-l md:border-black/10 md:pl-20">
@@ -65,7 +65,7 @@ const Values: React.FC = () => {
               viewport={{ once: true }}
               className="text-8xl md:text-9xl font-syne font-bold tracking-tighter"
             >
-              15+
+              50+
             </motion.div>
           </div>
         </div>

@@ -100,21 +100,21 @@ const Journey: React.FC = () => {
 
       <div className="max-w-[1440px] mx-auto relative z-40">
         <div className="text-center mb-32 md:mb-60 px-6">
-          <motion.span 
+          <motion.span
              initial={{ opacity: 0 }}
              whileInView={{ opacity: 1 }}
              className="text-[10px] font-bold uppercase tracking-[0.8em] text-[#d9ff3f] block mb-8 md:mb-12"
           >
-            THE EVOLUTION
+            7+ YEARS OF BUILDING
           </motion.span>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2 }}
             viewport={{ once: true }}
             className="text-2xl sm:text-3xl md:text-5xl font-syne font-medium text-white max-w-3xl mx-auto leading-[1.2] tracking-tight"
           >
-            Explore my journey and the technologies that define my craft.
+            From full-stack engineering to AI development and product leadership, across startups and enterprises.
           </motion.h2>
         </div>
 

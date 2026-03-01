@@ -207,7 +207,7 @@ const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="works" className="relative bg-[#e5e5e5] py-40 px-8 lg:px-24">
+    <section id="works" className="relative bg-[#e5e5e5] pt-20 pb-40 px-8 lg:px-24">
       <div className="max-w-[1440px] mx-auto">
         <div className="mb-32">
           <motion.h2

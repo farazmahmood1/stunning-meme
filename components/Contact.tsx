@@ -65,6 +65,12 @@ const Contact: React.FC = () => {
                   <a href="https://www.linkedin.com/in/faraz-mahmood1/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">LINKEDIN</a>
                 </Magnetic>
                 <Magnetic>
+                  <a href="https://github.com/farazmahmood1" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">GITHUB</a>
+                </Magnetic>
+                <Magnetic>
+                  <a href="https://www.instagram.com/faraz.mahmood.1/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">INSTAGRAM</a>
+                </Magnetic>
+                <Magnetic>
                   <a href="https://www.upwork.com/freelancers/~0137ad590c1151c545" target="_blank" rel="noopener noreferrer" aria-label="Visit Upwork profile" className="text-[10px] font-bold tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-[#d9ff3f] transition-all">UPWORK</a>
                 </Magnetic>
               </div>

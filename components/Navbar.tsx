@@ -1,10 +1,16 @@
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
 import Magnetic from './Magnetic';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 50);
+  });
 
   const menuItems = [
     { label: 'Home', href: '#home' },
@@ -17,11 +23,34 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-12 py-8 flex justify-between items-center mix-blend-difference">
-        <div className="text-2xl font-syne font-black tracking-tighter text-white">
+      <motion.nav
+        animate={scrolled ? {
+          backgroundColor: 'rgba(255, 255, 255, 0.12)',
+          backdropFilter: 'blur(20px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          paddingTop: '10px',
+          paddingBottom: '10px',
+        } : {
+          backgroundColor: 'rgba(255, 255, 255, 0)',
+          backdropFilter: 'blur(0px) saturate(100%)',
+          WebkitBackdropFilter: 'blur(0px) saturate(100%)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0)',
+          paddingTop: '32px',
+          paddingBottom: '32px',
+        }}
+        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+        className="fixed top-0 left-0 w-full z-[100] px-6 md:px-12 flex justify-between items-center mix-blend-difference"
+        style={{ borderRadius: scrolled ? '0 0 20px 20px' : '0' }}
+      >
+        <motion.div
+          animate={scrolled ? { fontSize: '18px' } : { fontSize: '24px' }}
+          transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+          className="font-syne font-black tracking-tighter text-white"
+        >
           FM
-        </div>
-        
+        </motion.div>
+
         <div className="flex gap-8 items-center">
           <div className="hidden lg:flex gap-8 items-center text-white">
             {menuItems.slice(0, 3).map((item) => (
@@ -32,28 +61,28 @@ const Navbar: React.FC = () => {
               </Magnetic>
             ))}
           </div>
-          
+
           <Magnetic>
-            <button 
+            <button
               onClick={() => setIsOpen(!isOpen)}
-              className="w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 text-white flex flex-col gap-1.5 items-center justify-center rounded-full hover-target hover:bg-white/20 transition-all cursor-pointer relative z-[110]"
+              className={`${scrolled ? 'w-8 h-8' : 'w-10 h-10'} bg-white/10 backdrop-blur-md border border-white/20 text-white flex flex-col gap-1 items-center justify-center rounded-full hover-target hover:bg-white/20 transition-all duration-400 cursor-pointer relative z-[110]`}
             >
-              <motion.div 
-                animate={isOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
-                className="w-5 h-0.5 bg-white rounded-full transition-transform origin-center" 
+              <motion.div
+                animate={isOpen ? { rotate: 45, y: 3 } : { rotate: 0, y: 0 }}
+                className="w-4 h-0.5 bg-white rounded-full transition-transform origin-center"
               />
-              <motion.div 
+              <motion.div
                 animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                className="w-5 h-0.5 bg-white rounded-full transition-opacity" 
+                className="w-4 h-0.5 bg-white rounded-full transition-opacity"
               />
-              <motion.div 
-                animate={isOpen ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }}
-                className="w-5 h-0.5 bg-white rounded-full transition-transform origin-center" 
+              <motion.div
+                animate={isOpen ? { rotate: -45, y: -3 } : { rotate: 0, y: 0 }}
+                className="w-4 h-0.5 bg-white rounded-full transition-transform origin-center"
               />
             </button>
           </Magnetic>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Fullscreen Mobile Menu Overlay */}
       <AnimatePresence>
@@ -73,7 +102,7 @@ const Navbar: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * idx + 0.3 }}
                 >
-                  <a 
+                  <a
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     className="text-4xl md:text-6xl font-syne font-bold text-white/50 hover:text-[#d9ff3f] transition-colors tracking-tighter"
@@ -82,14 +111,16 @@ const Navbar: React.FC = () => {
                   </a>
                 </motion.div>
               ))}
-              
-              <motion.div 
-                initial={{ opacity: 0 }} 
-                animate={{ opacity: 1 }} 
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
                 className="mt-20 flex gap-8"
               >
                 <a href="https://www.linkedin.com/in/faraz-mahmood1/" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">LinkedIn</a>
+                <a href="https://github.com/farazmahmood1" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">GitHub</a>
+                <a href="https://www.instagram.com/faraz.mahmood.1/" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">Instagram</a>
                 <a href="https://www.upwork.com/freelancers/~0137ad590c1151c545" target="_blank" rel="noopener noreferrer" className="text-[#d9ff3f] text-xs font-bold tracking-widest uppercase">Upwork</a>
               </motion.div>
             </div>

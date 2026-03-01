@@ -29,7 +29,7 @@ const Services: React.FC = () => {
           viewport={{ once: true }}
           className="text-4xl md:text-5xl font-inter font-medium leading-tight text-black tracking-tight mb-24 max-w-3xl"
         >
-          Transforming brands into market leaders through data-driven innovation.
+          AI development, full-stack engineering, and product management. Built to scale your business.
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-l border-t border-black/10">
