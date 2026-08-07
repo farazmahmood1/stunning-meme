@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
 import Magnetic from './Magnetic';
 
@@ -12,14 +13,27 @@ const Navbar: React.FC = () => {
     setScrolled(latest > 50);
   });
 
+  // `to` values are absolute so the links work from /projects and /project/:id too.
   const menuItems = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Works', href: '#works' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', to: '/#home' },
+    { label: 'About', to: '/#about' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'Experience', to: '/#journey' },
+    { label: 'Expertise', to: '/#experience' },
+    { label: 'Reviews', to: '/#reviews' },
+    { label: 'Contact', to: '/#contact' },
   ];
+
+  // The overlay is solid black, so the cursor has to know to render light on top of it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isOpen) {
+      root.setAttribute('data-menu-open', 'true');
+    } else {
+      root.removeAttribute('data-menu-open');
+    }
+    return () => root.removeAttribute('data-menu-open');
+  }, [isOpen]);
 
   return (
     <>
@@ -55,9 +69,9 @@ const Navbar: React.FC = () => {
           <div className="hidden lg:flex gap-8 items-center text-white">
             {menuItems.slice(0, 3).map((item) => (
               <Magnetic key={item.label}>
-                <a href={item.href} className="text-sm font-medium hover-target opacity-70 hover:opacity-100 transition-opacity">
+                <Link to={item.to} className="text-sm font-medium hover-target opacity-70 hover:opacity-100 transition-opacity">
                   {item.label}
-                </a>
+                </Link>
               </Magnetic>
             ))}
           </div>
@@ -102,13 +116,13 @@ const Navbar: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * idx + 0.3 }}
                 >
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.to}
                     onClick={() => setIsOpen(false)}
-                    className="text-4xl md:text-6xl font-syne font-bold text-white/50 hover:text-[#d9ff3f] transition-colors tracking-tighter"
+                    className="hover-target text-4xl md:text-6xl font-syne font-bold text-white/50 hover:text-[#d9ff3f] transition-colors tracking-tighter"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.div>
               ))}
 

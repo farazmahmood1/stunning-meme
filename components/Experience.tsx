@@ -1,10 +1,11 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { EXPERIENCES } from '../constants';
-import { Experience } from '../types';
+import { DOMAINS } from '../constants';
+import { Domain } from '../types';
+import FitText from './FitText';
 
-const ExperienceItem: React.FC<{ exp: Experience; index: number }> = ({ exp, index }) => {
+const DomainItem: React.FC<{ domain: Domain; index: number }> = ({ domain, index }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -21,14 +22,16 @@ const ExperienceItem: React.FC<{ exp: Experience; index: number }> = ({ exp, ind
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full">
           <div className="flex-1 w-full">
             <div className="flex flex-wrap items-center gap-3 md:gap-4 mb-4">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 whitespace-nowrap">{exp.period}</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 whitespace-nowrap">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <div className="hidden sm:block w-8 h-px bg-black/10" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 whitespace-nowrap">{exp.location}</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 whitespace-nowrap">{domain.period}</span>
             </div>
             <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-syne font-bold tracking-tight group-hover:pl-4 transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] leading-none break-words">
-              {exp.role}
+              {domain.name}
             </h3>
-            <p className="text-base md:text-xl opacity-40 mt-4 font-medium tracking-tight italic">{exp.company}</p>
+            <p className="text-base md:text-xl opacity-40 mt-4 font-medium tracking-tight italic">{domain.tagline}</p>
           </div>
 
           <div className="hidden md:block mt-8 md:mt-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
@@ -55,7 +58,7 @@ const ExperienceItem: React.FC<{ exp: Experience; index: number }> = ({ exp, ind
               className="overflow-hidden"
             >
               <ul className="space-y-3 max-w-4xl border-l border-[#d9ff3f] pl-6 ml-1">
-                {exp.description.map((bullet, i) => (
+                {domain.description.map((bullet, i) => (
                   <motion.li
                     key={i}
                     initial={{ opacity: 0, x: -15 }}
@@ -68,6 +71,14 @@ const ExperienceItem: React.FC<{ exp: Experience; index: number }> = ({ exp, ind
                   </motion.li>
                 ))}
               </ul>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: domain.description.length * 0.06, duration: 0.5 }}
+                className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-30 mt-6 pl-7"
+              >
+                {domain.companies}
+              </motion.p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -97,7 +108,7 @@ const ExperienceSection: React.FC = () => {
               viewport={{ once: true }}
               className="text-[10px] font-bold uppercase tracking-[0.6em] opacity-30 mb-8"
             >
-              Selected Career
+              Selected Domains
             </motion.h2>
             <div className="overflow-hidden">
               <motion.h3
@@ -105,9 +116,11 @@ const ExperienceSection: React.FC = () => {
                 whileInView={{ y: 0 }}
                 transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
                 viewport={{ once: true }}
-                className="text-6xl sm:text-7xl md:text-[11vw] font-syne font-bold tracking-tighter leading-[0.8]"
+                className="leading-[0.8]"
               >
-                WORK
+                <FitText className="font-syne font-bold tracking-tighter leading-[0.8]" maxVw={11} maxVwMobile={16}>
+                  EXPERTISE
+                </FitText>
               </motion.h3>
             </div>
           </div>
@@ -119,7 +132,7 @@ const ExperienceSection: React.FC = () => {
               viewport={{ once: true }}
               className="text-base md:text-lg font-medium max-w-[280px] md:ml-auto leading-tight opacity-40"
             >
-              50+ projects delivered for startups, enterprises, and B2B clients worldwide.
+              Six sectors, one throughline — AI-powered products owned end to end.
             </motion.p>
           </div>
         </div>
@@ -132,8 +145,8 @@ const ExperienceSection: React.FC = () => {
           style={{ originX: 0 }}
           className="border-t border-black/10"
         >
-          {EXPERIENCES.map((exp, idx) => (
-            <ExperienceItem key={idx} exp={exp} index={idx} />
+          {DOMAINS.map((domain, idx) => (
+            <DomainItem key={domain.name} domain={domain} index={idx} />
           ))}
         </motion.div>
       </div>

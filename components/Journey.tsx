@@ -88,6 +88,7 @@ const Journey: React.FC = () => {
   return (
     <section
       ref={containerRef}
+      id="journey"
       className="relative bg-[#111111] pt-32 md:pt-60 pb-40 md:pb-80 overflow-hidden"
     >
       {/* Elegant Background Flow Path */}

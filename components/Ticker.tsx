@@ -51,13 +51,13 @@ const Ticker: React.FC = () => {
   const phrases1 = [
     "React Js & Next Js Expert",
     "Full Stack Web Development",
-    "TypeScript & Modern JavaScript",
+    "Social Media Marketing",
     "Scalable SaaS Applications"
   ];
 
   const phrases2 = [
     "Real-Time WebSocket Systems",
-    "Node.js & Firebase Backend",
+    "Paid Social & Content Strategy",
     "Pixel-Perfect UI Engineering",
     "API Design & Integration"
   ];

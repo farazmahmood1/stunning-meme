@@ -37,7 +37,7 @@ const Services: React.FC = () => {
           viewport={{ once: true, margin: "-80px" }}
           className="text-4xl md:text-5xl font-inter font-medium leading-tight text-black tracking-tight mb-24 max-w-3xl"
         >
-          AI development, full-stack engineering, and product management. Built to scale your business.
+          AI development, full-stack engineering, product management, and social media marketing. Built to scale your business.
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-l border-t border-black/10">
